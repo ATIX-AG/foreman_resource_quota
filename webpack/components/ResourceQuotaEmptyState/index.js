@@ -45,7 +45,7 @@ const ResourceQuotaEmptyState = () => {
     </span>
   );
   const documentation = {
-    url: getDocsURL('Administering_Project', 'limiting-host-resources'),
+    url: getDocsURL('Administering_Project', 'limit-host-resources'),
   };
 
   return (
