@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import {
   TextInput,
   TextArea,
-  Text,
+  Content,
   Button,
   Split,
   SplitItem,
@@ -111,35 +111,32 @@ const EditableTextInput = ({
           </SplitItem>
           <SplitItem>
             <Button
+              icon={<CheckIcon />}
               ouiaId={`submit-button-${attribute}`}
               aria-label={`submit ${attribute}`}
               variant="plain"
               onClick={onSubmit}
-            >
-              <CheckIcon />
-            </Button>
+            />
           </SplitItem>
           <SplitItem>
             <Button
+              icon={<TimesIcon />}
               ouiaId={`clear-button-${attribute}`}
               aria-label={`clear ${attribute}`}
               variant="plain"
               onClick={onClear}
-            >
-              <TimesIcon />
-            </Button>
+            />
           </SplitItem>
           {isPassword ? (
             <SplitItem>
               <Button
+                icon={showPassword ? <EyeSlashIcon /> : <EyeIcon />}
                 ouiaId={`show-button-${attribute}`}
                 aria-label={`show-password ${attribute}`}
                 variant="plain"
                 isDisabled={!inputValue?.length}
                 onClick={toggleShowPassword}
-              >
-                {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-              </Button>
+              />
             </SplitItem>
           ) : null}
         </Split>
@@ -147,23 +144,23 @@ const EditableTextInput = ({
         <Split>
           <SplitItem>
             {inputValue ? (
-              <Text
+              <Content
                 className={`text${textArea ? 'Area' : 'Input'}-value`}
                 ouiaId={`${attribute}-text-value`}
                 aria-label={`${attribute} text value`}
                 component={component}
               >
                 {editing ? inputValue : passwordPlaceholder || inputValue}
-              </Text>
+              </Content>
             ) : (
-              <Text
+              <Content
                 className={`text${textArea ? 'Area' : 'Input'}-placeholder`}
                 ouiaId={`${attribute}-text-value`}
                 aria-label={`${attribute} text value`}
                 component={component}
               >
                 {passwordPlaceholder || placeholder}
-              </Text>
+              </Content>
             )}
           </SplitItem>
           {!disabled && (
@@ -197,7 +194,7 @@ EditableTextInput.defaultProps = {
   textArea: false,
   placeholder: __('None provided'),
   value: '', // API can return null, so default to empty string
-  component: undefined,
+  component: 'p',
   currentAttribute: undefined,
   setCurrentAttribute: undefined,
   disabled: false,

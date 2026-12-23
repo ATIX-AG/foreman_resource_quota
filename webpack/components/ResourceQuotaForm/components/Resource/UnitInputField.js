@@ -9,14 +9,12 @@ import {
   InputGroup,
   InputGroupItem,
   InputGroupText,
-} from '@patternfly/react-core';
-import { ExclamationCircleIcon } from '@patternfly/react-icons';
-
-import {
   Dropdown,
   DropdownItem,
-  DropdownToggle,
-} from '@patternfly/react-core/deprecated';
+  DropdownList,
+  MenuToggle,
+} from '@patternfly/react-core';
+import { ExclamationCircleIcon } from '@patternfly/react-icons';
 
 import { sprintf, translate as __ } from 'foremanReact/common/I18n';
 
@@ -49,6 +47,7 @@ const UnitInputField = ({
     unitDropdownItems = units.map(unit => (
       <DropdownItem
         id={`unit-dropdownitem-${unit.symbol.toLowerCase()}`}
+        value={unit.symbol}
         ouiaId={`unit-dropdownitem-${unit.symbol.toLowerCase()}`}
         key={unit.symbol.toLowerCase()}
       >
@@ -139,14 +138,8 @@ const UnitInputField = ({
   ]);
 
   /* set the selected unit */
-  const onUnitSelect = event => {
-    const { id } = event.currentTarget;
-    const selectedListItem = unitDropdownItems.find(
-      item => item.props.id === id
-    );
-    const unitItem = units.find(
-      item => item.symbol === selectedListItem.props.children
-    );
+  const onUnitSelect = (_event, symbol) => {
+    const unitItem = units.find(item => item.symbol === symbol);
     setSelectedUnit(unitItem);
     setIsUnitOpen(false);
     // FIXME: Fix input validation on unit selection
@@ -172,18 +165,22 @@ const UnitInputField = ({
         <Dropdown
           ouiaId="resource-quota-unit-input-field-input-group-item-dropdown"
           onSelect={onUnitSelect}
-          toggle={
-            <DropdownToggle
+          onOpenChange={setIsUnitOpen}
+          toggle={toggleRef => (
+            <MenuToggle
+              ref={toggleRef}
               isDisabled={isDisabled}
+              isExpanded={isUnitOpen}
               ouiaId="resource-quota-unit-input-field-input-group-item-dropdowni-toggle"
-              onToggle={(_event, _val) => onUnitToggle()}
+              onClick={onUnitToggle}
             >
               {__(`${selectedUnit.symbol}`)}
-            </DropdownToggle>
-          }
+            </MenuToggle>
+          )}
           isOpen={isUnitOpen}
-          dropdownItems={unitDropdownItems}
-        />
+        >
+          <DropdownList>{unitDropdownItems}</DropdownList>
+        </Dropdown>
       </InputGroupItem>
     );
   };
@@ -226,7 +223,7 @@ const UnitInputField = ({
         label={__('Quota Limit')}
         validated={validated}
         fieldId="quota-limit-resource-quota-form-group"
-        labelIcon={labelIcon || {}}
+        labelHelp={labelIcon || undefined}
       >
         <InputGroup>
           <InputGroupItem>

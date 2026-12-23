@@ -8,14 +8,13 @@ import { PencilAltIcon } from '@patternfly/react-icons';
 const PencilEditButton = ({ attribute, onEditClick }) => (
   <Tooltip position={TooltipPosition.top} content={__('Edit')}>
     <Button
+      icon={<PencilAltIcon />}
       className="foreman-edit-icon"
       ouiaId={`edit-button-${attribute}`}
       aria-label={`edit ${attribute}`}
       variant="plain"
       onClick={onEditClick}
-    >
-      <PencilAltIcon />
-    </Button>
+    />
   </Tooltip>
 );
 

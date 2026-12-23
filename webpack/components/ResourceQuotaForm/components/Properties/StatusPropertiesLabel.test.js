@@ -29,19 +29,19 @@ describe('StatusPropertiesLabel', () => {
   });
 
   it('renders a blue label', () => {
-    const label = screen.getByRole('link').closest('.pf-v5-c-label');
+    const label = screen.getByRole('link').closest('.pf-v6-c-label');
     expect(label).toHaveClass('pf-m-blue');
   });
 
   it('renders the icon inside the label', () => {
     expect(
-      screen.getByRole('link').closest('.pf-v5-c-label')
+      screen.getByRole('link').closest('.pf-v6-c-label')
     ).toContainElement(screen.getByTestId('status-icon'));
   });
 
   it('shows the tooltip text on hover', async () => {
     // PF Tooltip listens for mouseenter on the label root, which doesn't bubble
-    fireEvent.mouseEnter(screen.getByRole('link').closest('.pf-v5-c-label'));
+    fireEvent.mouseEnter(screen.getByRole('link').closest('.pf-v6-c-label'));
     expect(
       await screen.findByText(defaultProps.tooltipText)
     ).toBeInTheDocument();
