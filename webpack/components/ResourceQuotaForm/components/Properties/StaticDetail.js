@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {
-  TextListItem,
-  TextListItemVariants,
+  Content,
+  ContentVariants,
   TextInput,
   TextArea,
 } from '@patternfly/react-core';
@@ -24,13 +24,8 @@ const StaticDetail = ({
 
   return (
     <React.Fragment key={label}>
-      <TextListItem component={TextListItemVariants.dt}>
-        {finalLabel}
-      </TextListItem>
-      <TextListItem
-        component={TextListItemVariants.dd}
-        className="foreman-spaced-list"
-      >
+      <Content component={ContentVariants.dt}>{finalLabel}</Content>
+      <Content component={ContentVariants.dd} className="foreman-spaced-list">
         {isTextArea ? (
           <TextArea
             id={id}
@@ -49,7 +44,7 @@ const StaticDetail = ({
             isRequired={isRequired}
           />
         )}
-      </TextListItem>
+      </Content>
     </React.Fragment>
   );
 };

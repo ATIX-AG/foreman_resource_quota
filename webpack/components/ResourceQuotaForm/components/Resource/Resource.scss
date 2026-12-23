@@ -1,13 +1,13 @@
 //@import '~@theforeman/vendor/scss/variables';
 
-.pf-v5-c-card__body:first-child {
+.pf-v6-c-card__body:first-child {
   padding-top: 1rem;
 }
 
-.pf-v5-c-form__label {
-    font-size: var(--pf-v5-global--FontSize--sm);
+.pf-v6-c-form__label {
+    font-size: var(--pf-t--global--font--size--sm);
 }
 
-.pf-v5-c-form__group-label-help {
-  font-size: var(--pf-v5-global--FontSize--sm);
+.pf-v6-c-form__group-label-help {
+  font-size: var(--pf-t--global--font--size--sm);
 }

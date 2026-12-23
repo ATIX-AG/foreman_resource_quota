@@ -1,8 +1,8 @@
 /* Credits: https://github.com/Katello/katello/blob/631d5bb83dc5d87320ee9002a6de33809a281b3e/webpack/components/ActionableDetail.js */
 import React from 'react';
 import {
-  TextListItem,
-  TextListItemVariants,
+  Content,
+  ContentVariants,
   Tooltip,
   TooltipPosition,
   Spinner,
@@ -14,7 +14,7 @@ import './ActionableDetail.scss';
 import EditableTextInput from './EditableTextInput';
 import EditableSwitch from './EditableSwitch';
 
-// To be used within a TextList
+// To be used within a Content component with the dl variant
 const ActionableDetail = ({
   attribute,
   label,
@@ -42,7 +42,7 @@ const ActionableDetail = ({
   return (
     <React.Fragment key={label}>
       {label && (
-        <TextListItem component={TextListItemVariants.dt}>
+        <Content component={ContentVariants.dt}>
           {label}
           {tooltip && (
             <span className="foreman-spaced-icon">
@@ -51,12 +51,9 @@ const ActionableDetail = ({
               </Tooltip>
             </span>
           )}
-        </TextListItem>
+        </Content>
       )}
-      <TextListItem
-        component={TextListItemVariants.dd}
-        className="foreman-spaced-list"
-      >
+      <Content component={ContentVariants.dd} className="foreman-spaced-list">
         {loading ? (
           <Spinner
             key={label + currentAttribute}
@@ -77,7 +74,7 @@ const ActionableDetail = ({
             )}
           </>
         )}
-      </TextListItem>
+      </Content>
     </React.Fragment>
   );
 };

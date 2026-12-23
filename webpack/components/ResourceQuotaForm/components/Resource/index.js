@@ -139,7 +139,7 @@ const Resource = ({
       <Button
         isDisabled={!isUpdateApplicable}
         size="sm"
-        isActive={isApplyLoading}
+        isClicked={isApplyLoading}
         variant="primary"
         onClick={onClickApply}
         isLoading={isApplyLoading}
@@ -154,7 +154,7 @@ const Resource = ({
   return (
     <Card
       isExpanded={isExpanded}
-      isDisabledRaised={!isEnabled}
+      isDisabled={!isEnabled}
       id={`resource-card-${cardId}`}
       ouiaId={`resource-card-${cardId}`}
     >
@@ -203,7 +203,7 @@ const Resource = ({
               <FormGroup
                 label={__('Consumed resources')}
                 fieldId="card-resource-quota-progress-form-group"
-                labelIcon={
+                labelHelp={
                   <LabelIcon
                     text={__(
                       `Total ${resourceTitle} currently in use by all hosts assigned to this quota.`

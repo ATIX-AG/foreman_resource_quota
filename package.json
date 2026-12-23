@@ -21,7 +21,7 @@
     "url": "http://projects.theforeman.org/projects/foreman_resource_quota/issues"
   },
   "peerDependencies": {
-    "@theforeman/vendor": ">= 12.0.1"
+    "@theforeman/vendor": ">= 15.0.0"
   },
   "devDependencies": {
     "@theforeman/builder": ">= 15.0.0",

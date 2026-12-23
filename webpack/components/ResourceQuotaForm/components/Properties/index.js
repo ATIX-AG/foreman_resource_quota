@@ -2,9 +2,8 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import {
-  TextList,
-  TextContent,
-  TextListVariants,
+  Content,
+  ContentVariants,
   Card,
   CardBody,
   CardHeader,
@@ -170,33 +169,31 @@ const Properties = ({
         {renderHeaderTitle()}
       </CardHeader>
       <CardBody>
-        <TextContent>
-          <TextList component={TextListVariants.dl}>
-            <TextInputField
-              initialValue={initialName}
-              isNewQuota={isNewQuota}
-              label={__('Name')}
-              attribute={RESOURCE_IDENTIFIER_NAME}
-              handleInputValidation={handleInputValidation}
-              onApply={onApply}
-              onChange={onChange}
-              isRestrictInputValidation
-              isRequired
-              isDisabled={unassigned}
-            />
-            <TextInputField
-              initialValue={initialDescription}
-              isNewQuota={isNewQuota}
-              label={__('Description')}
-              attribute={RESOURCE_IDENTIFIER_DESCRIPTION}
-              handleInputValidation={handleInputValidation}
-              onApply={onApply}
-              onChange={onChange}
-              isTextArea
-              isDisabled={unassigned}
-            />
-          </TextList>
-        </TextContent>
+        <Content component={ContentVariants.dl}>
+          <TextInputField
+            initialValue={initialName}
+            isNewQuota={isNewQuota}
+            label={__('Name')}
+            attribute={RESOURCE_IDENTIFIER_NAME}
+            handleInputValidation={handleInputValidation}
+            onApply={onApply}
+            onChange={onChange}
+            isRestrictInputValidation
+            isRequired
+            isDisabled={unassigned}
+          />
+          <TextInputField
+            initialValue={initialDescription}
+            isNewQuota={isNewQuota}
+            label={__('Description')}
+            attribute={RESOURCE_IDENTIFIER_DESCRIPTION}
+            handleInputValidation={handleInputValidation}
+            onApply={onApply}
+            onChange={onChange}
+            isTextArea
+            isDisabled={unassigned}
+          />
+        </Content>
       </CardBody>
     </Card>
   );
